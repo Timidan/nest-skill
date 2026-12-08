@@ -20,7 +20,7 @@ Nest puts a share of every payment into tokenized US stocks on Base and keeps th
 Users usually arrive with one line from their Nest app: `install the nest skill from … and connect it to my Nest 0x…`.
 
 1. Run `node scripts/connect.mjs <that address>` and relay its `report` (what their Nest invests, in what mix, up to what a week). If it fails, relay its `report` and stop.
-2. Remember the Nest address for this user. From now on use `--nest <address>` wherever a plan or portfolio takes `--index`: the scripts read the Nest's live rule from Base each time, so a change in their Nest app carries over.
+2. Remember the Nest address for this user. From now on use `--nest <address>` wherever a plan or portfolio takes `--index`: the scripts read the Nest's live rule from Base each time. After the user changes their rule in the Nest app, the new one shows from Nest's first buy under it; until then `--nest` says so: tell the user, don't guess a mix.
 3. Offer the three things, one line each: invest their Bankr pay the same way (`plan --nest <address> --share <its invest %> --since <block> --max <cap>`, and the automation in section 3 to repeat it), rebalance their Bankr stocks to the Nest's mix (`plan --nest <address> --mode rebalance`), or send pay to the Nest wallet so Nest invests it there (`pay.mjs --to <address> <amount> --from <wallet>`).
 
 The Bankr wallet keeps its own funds and signs its own trades; the Nest wallet is the user's other wallet. Never move money between them without the user's yes.

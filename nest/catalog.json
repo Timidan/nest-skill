@@ -16,8 +16,9 @@
     "Say \"invest my pay like my Nest\" or \"rebalance to my Nest\""
   ],
   "install": {
-    "type": "bankr",
-    "repoPath": "nest",
-    "command": "install the nest skill from https://github.com/Timidan/nest-skill/tree/main/nest"
+    "type": "external",
+    "provider": "Nest",
+    "command": "install the nest skill from https://github.com/Timidan/nest-skill/tree/main/nest",
+    "reference": "https://github.com/Timidan/nest-skill/tree/main/nest"
   }
 }
